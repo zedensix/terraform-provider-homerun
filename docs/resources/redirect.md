@@ -1,11 +1,11 @@
 ---
 page_title: "homerun_redirect (Resource)"
-description: "A hostname, or a path under it, redirected to another URL."
+description: "A host or path redirected or proxied to a URL."
 ---
 
 # homerun_redirect (Resource)
 
-A hostname, or a path under it, redirected to another URL.
+A host or path redirected or proxied to a URL.
 
 ## Example usage
 
@@ -25,9 +25,12 @@ resource "homerun_redirect" "example" {
 
 ### Optional
 
+- `auth_required` (Boolean) Defaults to `false`.
 - `enabled` (Boolean) Defaults to `true`.
 - `keep_path` (Boolean) Defaults to `true`.
 - `permanent` (Boolean) Defaults to `true`.
+- `proxy` (Boolean) Defaults to `false`.
+- `site_id` (String)
 
 ### Read-only
 

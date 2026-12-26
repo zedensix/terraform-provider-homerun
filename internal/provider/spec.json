@@ -800,6 +800,13 @@
 				},
 				{
 					"kind": "bool",
+					"name": "previewForks",
+					"tf": "preview_forks",
+					"default": false,
+					"description": "Preview pull requests opened from a fork too. Their code runs with the env vars previews get."
+				},
+				{
+					"kind": "bool",
 					"name": "previewDefaultDomain",
 					"tf": "preview_default_domain",
 					"default": true
@@ -1304,46 +1311,6 @@
 			"itemPath": "/cron-jobs/{id}",
 			"label": "name",
 			"type": "homerun_cron_job"
-		},
-		{
-			"attributes": [
-				{
-					"kind": "string",
-					"name": "source",
-					"tf": "source",
-					"required": true
-				},
-				{
-					"kind": "string",
-					"name": "destination",
-					"tf": "destination",
-					"required": true
-				},
-				{
-					"kind": "bool",
-					"name": "enabled",
-					"tf": "enabled",
-					"default": true
-				},
-				{
-					"kind": "bool",
-					"name": "keepPath",
-					"tf": "keep_path",
-					"default": true
-				},
-				{
-					"kind": "bool",
-					"name": "permanent",
-					"tf": "permanent",
-					"default": true
-				}
-			],
-			"collectionPath": "/redirects",
-			"description": "A hostname, or a path under it, redirected to another URL.",
-			"importId": ["id"],
-			"itemPath": "/redirects/{id}",
-			"label": "source",
-			"type": "homerun_redirect"
 		},
 		{
 			"attributes": [
@@ -2245,6 +2212,12 @@
 					"description": "Email the banned network's abuse contact once its lookup finds one."
 				},
 				{
+					"kind": "bool",
+					"name": "crowdsecBuiltin",
+					"tf": "crowdsec_builtin",
+					"description": "Run CrowdSec on this server with its bouncer in front of every Traefik router. Its own LAPI then takes every ban, and the external one is ignored."
+				},
+				{
 					"kind": "string",
 					"name": "crowdsecUrl",
 					"tf": "crowdsec_url"
@@ -2472,6 +2445,13 @@
 				},
 				{
 					"kind": "bool",
+					"name": "followPublicIp",
+					"tf": "follow_public_ip",
+					"default": false,
+					"description": "Point its records at this server's public IPv4 and move them when it changes. Overrides target."
+				},
+				{
+					"kind": "bool",
 					"name": "autoRecords",
 					"tf": "auto_records",
 					"default": true,
@@ -2560,6 +2540,63 @@
 			"itemPath": "/domains/{domainId}/records/{recordId}",
 			"label": "name",
 			"type": "homerun_dns_record"
+		},
+		{
+			"attributes": [
+				{
+					"kind": "string",
+					"name": "source",
+					"tf": "source",
+					"required": true
+				},
+				{
+					"kind": "string",
+					"name": "destination",
+					"tf": "destination",
+					"required": true
+				},
+				{
+					"kind": "bool",
+					"name": "enabled",
+					"tf": "enabled",
+					"default": true
+				},
+				{
+					"kind": "bool",
+					"name": "keepPath",
+					"tf": "keep_path",
+					"default": true
+				},
+				{
+					"kind": "bool",
+					"name": "permanent",
+					"tf": "permanent",
+					"default": true
+				},
+				{
+					"kind": "bool",
+					"name": "proxy",
+					"tf": "proxy",
+					"default": false
+				},
+				{
+					"kind": "string",
+					"name": "siteId",
+					"tf": "site_id"
+				},
+				{
+					"kind": "bool",
+					"name": "authRequired",
+					"tf": "auth_required",
+					"default": false
+				}
+			],
+			"collectionPath": "/redirects",
+			"description": "A host or path redirected or proxied to a URL.",
+			"importId": ["id"],
+			"itemPath": "/redirects/{id}",
+			"label": "source",
+			"type": "homerun_redirect"
 		},
 		{
 			"attributes": [
